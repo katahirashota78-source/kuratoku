@@ -1,0 +1,32 @@
+body {
+  font-family: sans-serif;
+  background-color: #f0f4f8;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+.profile {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 12px;
+}
+
+h1 {
+  text-align: center;
+  color: #2563eb;
+}
+
+h2 {
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 8px;
+}
+
+section {
+  margin-top: 30px;
+}
+
+p {
+  line-height: 1.8;
+}
