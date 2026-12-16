@@ -3,28 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>自己紹介ページ</title>
+  <title>クラス比較フォーム</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="profile">
-    <h1>自己紹介</h1>
+    <div class="form-container">
+    <!-- 入力フォームエリア（左右横並び） -->
+    <div class="compare-grid">
+      
+      <!-- 商品Aのカード -->
+      <div class="input-card card-a">
+        <span class="card-badge">商品A</span>
+        
+        <div class="input-group">
+          <label class="input-label" for="price-a">金額</label>
+          <div class="input-wrapper">
+            <input type="text" id="price-a" class="input-field" value="594" placeholder="0" inputmode="numeric" pattern="[0-9]*">
+            <span class="unit-label">円</span>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label class="input-label" for="weight-a">内容量</label>
+          <div class="input-wrapper">
+            <input type="text" id="weight-a" class="input-field" value="300" placeholder="0" inputmode="numeric" pattern="[0-9]*">
+            <span class="unit-label">g</span>
+          </div>
+        </div>
+        
+        <div class="price-preview">
+          単価: <span id="unit-price-a">¥198</span><small>/100g</small>
+        </div>
+      </div>
 
-    <section>
-      <h2>プロフィール</h2>
-      <p>こんにちは！山田太郎です。</p>
-      <p>Web開発について勉強しています。</p>
-    </section>
+      <!-- 商品Bのカード -->
+      <div class="input-card card-b">
+        <span class="card-badge">商品B</span>
+        
+        <div class="input-group">
+          <label class="input-label" for="price-b">金額</label>
+          <div class="input-wrapper">
+            <input type="text" id="price-b" class="input-field" value="575" placeholder="0" inputmode="numeric" pattern="[0-9]*">
+            <span class="unit-label">円</span>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <label class="input-label" for="weight-b">内容量</label>
+          <div class="input-wrapper">
+            <input type="text" id="weight-b" class="input-field" value="250" placeholder="0" inputmode="numeric" pattern="[0-9]*">
+            <span class="unit-label">g</span>
+          </div>
+        </div>
+        
+        <div class="price-preview">
+          単価: <span id="unit-price-b">¥230</span><small>/100g</small>
+        </div>
+      </div>
 
-    <section>
-      <h2>趣味</h2>
-      <p>プログラミング、読書、ゲーム</p>
-    </section>
+    </div>
+  </div>
 
-    <section>
-      <h2>連絡先</h2>
-      <p>example@example.com</p>
-    </section>
-  </main>
+  <script>
+    // リアルタイム単価計算ロジック
+    function calculateUnitPrices() {
+      const priceA = parseFloat(document.getElementById('price-a').value) || 0;
+      const weightA = parseFloat(document.getElementById('weight-a').value) || 0;
+      const priceB = parseFloat(document.getElementById('price-b').value) || 0;
+      const weightB = parseFloat(document.getElementById('weight-b').value) || 0;
+
+      const unitA = weightA > 0 ? Math.round((priceA / weightA) * 100) : 0;
+      const unitB = weightB > 0 ? Math.round((priceB / weightB) * 100) : 0;
+
+      document.getElementById('unit-price-a').textContent = `¥${unitA}`;
+      document.getElementById('unit-price-b').textContent = `¥${unitB}`;
+    }
+
+    document.querySelectorAll('.input-field').forEach(input => {
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^0-9]/g, '');
+        calculateUnitPrices();
+      });
+    });
+
+    calculateUnitPrices();
+  </script>
 </body>
 </html>

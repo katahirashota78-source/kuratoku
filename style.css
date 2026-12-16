@@ -1,32 +1,183 @@
-body {
-  font-family: sans-serif;
-  background-color: #f0f4f8;
-  margin: 0;
-  padding: 40px 20px;
-}
+:root {
+      --bg-color: #f7f9fa;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(255, 255, 255, 0.6);
+      --text-main: #111827;
+      --text-sub: #6b7280;
+      
+      --accent-a-bg: #fff0eb;
+      --accent-a-text: #e0533c;
+      --accent-a-border: rgba(249, 115, 22, 0.15);
+      --focus-a: #ff6b4a;
 
-.profile {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 30px;
-  background-color: white;
-  border-radius: 12px;
-}
+      --accent-b-bg: #f0f4f8;
+      --accent-b-text: #3b628a;
+      --accent-b-border: rgba(59, 130, 246, 0.15);
+      --focus-b: #3b82f6;
 
-h1 {
-  text-align: center;
-  color: #2563eb;
-}
+      --input-bg: #ffffff;
+      --input-border: #e5e7eb;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.05);
+    }
 
-h2 {
-  border-bottom: 2px solid #2563eb;
-  padding-bottom: 8px;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-section {
-  margin-top: 30px;
-}
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
 
-p {
-  line-height: 1.8;
-}
+    /* スマホ画面を想定したコンテナ */
+    .form-container {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 28px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* 左右2列の横並びグリッド */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* 入力カード */
+    .input-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 16px 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .input-card.card-a {
+      background: linear-gradient(180deg, #ffffff 0%, #fef8f6 100%);
+      border: 1px solid rgba(255, 107, 74, 0.1);
+    }
+
+    .input-card.card-b {
+      background: linear-gradient(180deg, #ffffff 0%, #f6fafc 100%);
+      border: 1px solid rgba(59, 130, 246, 0.1);
+    }
+
+    /* 商品タグバッジ */
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      align-self: flex-start;
+    }
+
+    .card-a .card-badge {
+      background-color: var(--accent-a-bg);
+      color: var(--accent-a-text);
+      border: 1px solid var(--accent-a-border);
+    }
+
+    .card-b .card-badge {
+      background-color: var(--accent-b-bg);
+      color: var(--accent-b-text);
+      border: 1px solid var(--accent-b-border);
+    }
+
+    /* 入力グループ */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding-left: 2px;
+    }
+
+    /* 入力フィールドのラッパー */
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 48px;
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 14px;
+      padding: 0 32px 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .card-a .input-field:focus {
+      border-color: var(--focus-a);
+      box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.01);
+    }
+
+    .card-b .input-field:focus {
+      border-color: var(--focus-b);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.01);
+    }
+
+    /* 単位表示 (円 / g) */
+    .unit-label {
+      position: absolute;
+      right: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #9ca3af;
+      pointer-events: none;
+    }
+
+    /* 単価表示プレビュー */
+    .price-preview {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.06);
+      padding-top: 8px;
+    }
+
+    .price-preview span {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-main);
+    }
